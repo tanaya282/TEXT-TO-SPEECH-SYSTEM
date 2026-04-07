@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Text to Speech — Ultra Natural Indian Voices</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#071124; --bg2:#0b1b2b;
+    --panel: rgba(255,255,255,0.04);
+    --glass: rgba(255,255,255,0.03);
+    --accent1:#7c3aed; --accent2:#06b6d4;
+    --muted:#9fb0c8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:#e8f0ff; padding:28px; display:flex; justify-content:center; min-height:100vh;
+  }
+  .wrap{ width:100%; max-width:1180px; }
+
+  .card{
+    border-radius:18px; padding:20px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+  }
+
+  header{ display:flex; gap:16px; align-items:center; margin-bottom:18px; }
+  .logo {
+    width:72px; height:72px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    box-shadow:0 12px 40px rgba(124,58,237,0.18);
+  }
+  header h1{margin:0;font-size:20px;color:#fff;}
+  header p{display:none;}
+
+  .grid{ display:grid; grid-template-columns: 1fr 380px; gap:20px; align-items:start; }
+
+  .panel{ background:var(--panel); border-radius:12px; padding:14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.02); }
+
+  label{display:block; font-size:13px; color:#e8f0ff; margin-bottom:8px; font-weight:600}
+  textarea{ width:100%; min-height:160px; padding:12px; border-radius:12px; border:none; font-size:15px; resize:vertical; outline:none; background: rgba(255,255,255,0.08); color:#e8f0ff;}
+  select,input[type="range"]{ width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); font-size:14px; background:transparent; color: #e8f0ff; }
+  .row{ display:flex; gap:12px; align-items:center; }
+  .col{ flex:1 }
+
+  .controls{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .btn{ background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; box-shadow: 0 8px 20px rgba(0,0,0,0.35);}
+  .btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); box-shadow:none; }
+  .btn.small{ padding:8px 10px; font-size:14px; border-radius:8px; }
+
+  .muted{ color:var(--muted); font-size:13px; margin-top:8px }
+  .side{ display:flex; flex-direction:column; gap:12px; position:sticky; top:28px; }
+
+  .history{ max-height:260px; overflow:auto; display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .hist-item{ display:flex; justify-content:space-between; gap:8px; align-items:center; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01); font-size:13px }
+
+  .wave{ width:100%; height:64px; border-radius:10px; background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:600; margin-top:10px; }
+
+  footer{ margin-top:12px; text-align:center; color:var(--muted); font-size:13px }
+
+  @media (max-width:980px){
+    .grid{ grid-template-columns: 1fr; }
+    .side{ position:relative; top:0 }
+  }
+
+  .pill { padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.03); color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap card" role="application" aria-label="Text to Speech">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+        </defs>
+        <rect x="8" y="16" width="104" height="88" rx="18" fill="url(#lg)"/>
+        <path d="M36 44 L48 84 L60 50 L72 86" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M22 68 C36 56, 84 56, 98 68" stroke="#ffffff66" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Text to Speech</h1>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <div class="pill">Demo</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <main class="panel" aria-live="polite">
+      <label for="text">Text to speak</label>
+      <textarea id="text">Hello. नमस्ते। यह एक natural-sounding demo है। Try short sentences.</textarea>
+
+      <div class="row" style="margin-top:12px">
+        <div class="col">
+          <label for="language">Language (Indian)</label>
+          <select id="language" aria-label="Language">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="bn-IN">Bengali</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="te-IN">Telugu</option>
+            <option value="ml-IN">Malayalam</option>
+            <option value="kn-IN">Kannada</option>
+            <option value="gu-IN">Gujarati</option>
+            <option value="mr-IN">Marathi</option>
+            <option value="pa-IN">Punjabi</option>
+          </select>
+        </div>
+        <div style="width:250px">
+          <label for="voiceSelect">Voice</label>
+          <select id="voiceSelect"></select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div class="col">
+          <label>Gender preference</label>
+          <select id="gender">
+            <option value="any">Any</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </div>
+        <div style="width:160px">
+          <label>Speed: <span id="rateVal">1.00</span>x</label>
+          <input id="rate" type="range" min="0.6" max="1.6" step="0.05" value="1">
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div class="col">
+          <label>Pitch: <span id="pitchVal">1.00</span></label>
+          <input id="pitch" type="range" min="0.7" max="1.5" step="0.05" value="1">
+        </div>
+        <div style="width:160px">
+          <label>Volume</label>
+          <input id="volume" type="range" min="0.2" max="1" step="0.05" value="1">
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="generate" class="btn">▶ Generate & Play</button>
+        <button id="pause" class="btn ghost small">❚❚ Pause</button>
+        <button id="resume" class="btn ghost small">▶ Resume</button>
+        <button id="stop" class="btn ghost small">■ Stop</button>
+      </div>
+
+      <div style="margin-top:14px">
+        <label>Waveform / preview</label>
+        <div class="wave" id="wave">Waveform preview (visual)</div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>Quick samples</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <button class="btn ghost small sample" data-lang="en-IN" data-text="Hello, welcome to Text to Speech demo.">English</button>
+          <button class="btn ghost small sample" data-lang="hi-IN" data-text="नमस्ते। आपका स्वागत है।">Hindi</button>
+          <button class="btn ghost small sample" data-lang="bn-IN" data-text="স্বাগতম! আপনার বার্তা লিখুন।">Bengali</button>
+          <button class="btn ghost small sample" data-lang="ta-IN" data-text="வணக்கம். உங்கள் செய்தியை தட்டச்சு செய்யவும்.">Tamil</button>
+          <button class="btn ghost small sample" data-lang="te-IN" data-text="నమస్తే. మీ సందేశాన్ని టైప్ చేయండి.">Telugu</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>History</h3>
+        <div id="history" class="history"></div>
+        <button id="clearHistory" class="btn ghost small" style="margin-top:6px;background:#ff4655;color:#fff">Delete History</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer><p class="muted">Made with ♥ — Text to Speech (demo)</p></footer>
+</div>
+
+<script>
+/* ---------- Elements ---------- */
+const textEl = document.getElementById('text');
+const languageEl = document.getElementById('language');
+const voiceSelect = document.getElementById('voiceSelect');
+const genderEl = document.getElementById('gender');
+const rateEl = document.getElementById('rate');
+const pitchEl = document.getElementById('pitch');
+const volEl = document.getElementById('volume');
+const generateBtn = document.getElementById('generate');
+const pauseBtn = document.getElementById('pause');
+const resumeBtn = document.getElementById('resume');
+const stopBtn = document.getElementById('stop');
+const samples = document.querySelectorAll('.sample');
+const historyWrap = document.getElementById('history');
+
+let voices = [];
+let historyList = JSON.parse(localStorage.getItem('voice_history') || '[]');
+
+/* ---------- Voices ---------- */
+function loadVoices(){
+  voices = speechSynthesis.getVoices() || [];
+  const lang = languageEl.value;
+  voiceSelect.innerHTML = '';
+  let filtered = voices.filter(v => v.lang.startsWith(lang));
+  filtered.forEach(v=>{
+    const opt = document.createElement('option');
+    opt.value=v.name+'||'+v.lang;
+    opt.textContent=v.name+' — '+v.lang;
+    voiceSelect.appendChild(opt);
+  });
+  if(!voiceSelect.options.length){
+    const opt=document.createElement('option'); opt.value=''; opt.textContent='(No voices found)'; voiceSelect.appendChild(opt);
+  }
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+setTimeout(loadVoices, 200);
+
+/* ---------- History ---------- */
+function renderHistory(){
+  historyWrap.innerHTML = '';
+  if(!historyList.length){ historyWrap.innerHTML='<div class="muted">No history yet</div>'; return; }
+  historyList.forEach((h,i)=>{
+    const item=document.createElement('div'); item.className='hist-item';
+    const t=document.createElement('div'); t.style.flex='1'; t.textContent=h.text.length>80?h.text.slice(0,80)+'…':h.text;
+    const btns=document.createElement('div'); btns.style.display='flex'; btns.style.gap='6px';
+    const play=document.createElement('button'); play.className='btn small ghost'; play.textContent='Play'; play.onclick=()=> speak(h.text,h.opts);
+    const use=document.createElement('button'); use.className='btn small ghost'; use.textContent='Use'; use.onclick=()=>{ textEl.value=h.text; if(h.opts&&h.opts.lang) languageEl.value=h.opts.lang; loadVoices(); };
+    const del=document.createElement('button'); del.className='btn small ghost'; del.textContent='Delete'; del.onclick=()=>{ historyList.splice(i,1); localStorage.setItem('voice_history',JSON.stringify(historyList)); renderHistory(); };
+    btns.appendChild(play); btns.appendChild(use); btns.appendChild(del);
+    item.appendChild(t); item.appendChild(btns);
+    historyWrap.appendChild(item);
+  });
+}
+
+/* ---------- Speak ---------- */
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function speak(text, opts={}){
+  if(!text||!text.trim()) return;
+  stopBtn.click();
+  opts.lang=opts.lang||languageEl.value;
+  opts.rate=typeof opts.rate==='number'?opts.rate:parseFloat(rateEl.value);
+  opts.pitch=typeof opts.pitch==='number'?opts.pitch:parseFloat(pitchEl.value);
+  opts.volume=typeof opts.volume==='number'?opts.volume:parseFloat(volEl.value);
+  opts.voice=opts.voice||voiceSelect.value;
+
+  const sentences = text.match(/[^.!?]+[.!?]*/g)||[text];
+  let i=0;
+  function next(){
+    if(i>=sentences.length) return;
+    let s=sentences[i++].trim(); if(!s) return next();
+    const u=new SpeechSynthesisUtterance(s);
+    if(opts.voice){
+      const [name,lang]=opts.voice.split('||'); const f=voices.find(v=>v.name===name&&v.lang===lang); if(f) u.voice=f;
+    } else { const m=voices.find(v=>v.lang&&v.lang.startsWith(opts.lang)); if(m) u.voice=m; }
+    u.lang=opts.lang; u.rate=clamp(opts.rate,0.5,1.6); u.pitch=clamp(opts.pitch,0.6,1.6); u.volume=clamp(opts.volume,0.2,1);
+    u.onend=()=>setTimeout(next,100);
+    speechSynthesis.speak(u);
+  }
+  historyList.unshift({text,opts});
+  if(historyList.length>40) historyList.pop();
+  localStorage.setItem('voice_history',JSON.stringify(historyList));
+  renderHistory();
+  next();
+}
+
+/* ---------- Controls ---------- */
+generateBtn.addEventListener('click',()=>{const t=textEl.value.trim(); if(!t)return alert('Enter text'); speak(t);});
+pauseBtn.addEventListener('click',()=>speechSynthesis.pause());
+resumeBtn.addEventListener('click',()=>speechSynthesis.resume());
+stopBtn.addEventListener('click',()=>speechSynthesis.cancel());
+document.getElementById('clearHistory').addEventListener('click',()=>{historyList=[];localStorage.removeItem('voice_history');renderHistory();alert('History cleared');});
+samples.forEach(b=>b.addEventListener('click',e=>{const t=e.currentTarget.dataset.text; const l=e.currentTarget.dataset.lang; textEl.value=t; languageEl.value=l; loadVoices(); speak(t);}));
+languageEl.addEventListener('change',()=>loadVoices());
+renderHistory();
+</script>
+</body>
+</html>
